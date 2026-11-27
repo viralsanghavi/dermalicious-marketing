@@ -3,20 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dermalicious | Integrated Multi-Specialty Healthcare Clinic</title>
-    <meta name="description" content="Dermalicious is an integrated multi-specialty clinic led by Dr Bindiya Mukhi Kataria, offering specialist consultation, diagnostics, preventive health checks and pharmacy services under one roof." />
+    <title>Dermalicious | Dermatology, Aesthetics, Wellness &amp; Recovery</title>
+    <meta name="description" content="Dermalicious by Dr. Bindiya Mukhi Kataria in Mulund West, Mumbai: dermatology, aesthetic medicine, hair restoration and wellness under one roof." />
     
-    <!-- Open Graph Metadata Placeholder -->
-    <meta property="og:title" content="Dermalicious | Integrated Multi-Specialty Healthcare Clinic" />
-    <meta property="og:description" content="Dermalicious is an integrated multi-specialty clinic led by Dr Bindiya Mukhi Kataria." />
-    <meta property="og:image" content="/clinic-background.jpg" />
+    <!-- Share tags: keep in step with the "/" entry in src/routes.js -->
+    <meta property="og:title" content="Dermalicious | Dermatology, Aesthetics, Wellness &amp; Recovery" />
+    <meta property="og:description" content="Dermalicious by Dr. Bindiya Mukhi Kataria in Mulund West, Mumbai: dermatology, aesthetic medicine, hair restoration and wellness under one roof." />
+    <meta property="og:image" content="/images/hero.jpg" />
     <meta property="og:url" content="https://dermalicious.com" />
     <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FAF8F4" />
+    <link rel="icon" href="/favicon.ico" />
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- JSON-LD Structured Data for Medical Clinic -->
     <script type="application/ld+json">
@@ -26,7 +29,7 @@
         "name": "Dermalicious",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Dr. Mukhi's Raj Hospital, Devidayal Rd, Mulund West",
+          "streetAddress": "Rewa Estate, Unit 207, 2nd floor, Divya Jyot building, MG Road, Mulund West",
           "addressLocality": "Mumbai",
           "addressRegion": "Maharashtra",
           "postalCode": "400080",
@@ -43,8 +46,69 @@
         ]
       }
     </script>
+    <style>
+      /* Intro loader: plain HTML so it paints before React. About 1.5s, once per visit. */
+      #intro { position: fixed; inset: 0; z-index: 1000; overflow: hidden; display: grid; place-items: center; background: #FAF8F4; transition: opacity 360ms cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 360ms; }
+      #intro.is-done { opacity: 0; visibility: hidden; }
+      .intro__mark { display: grid; justify-items: center; text-align: center; }
+      /* Three skin layers (epidermis, dermis, deeper tissue) slide in, stack, then press flat as the name rises. */
+      .intro__stage { display: grid; place-items: center; }
+      .intro__stage > * { grid-area: 1 / 1; }
+      .intro__layers { display: grid; gap: 5px; width: clamp(140px, 22vw, 200px); animation: intro-press 340ms cubic-bezier(0.7, 0, 0.84, 0) 820ms forwards; }
+      .intro__layer { height: 14px; border-radius: 7px; opacity: 0; animation: intro-in 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+      .intro__layer:nth-child(1) { background: #C9B9A5; --from: translateX(-120px); }
+      .intro__layer:nth-child(2) { background: #EDE5D9; box-shadow: inset 0 0 0 1px #C9B9A5; --from: translateX(120px); animation-delay: 120ms; }
+      .intro__layer:nth-child(3) { background: #4B513C; --from: translateY(60px); animation-delay: 240ms; }
+      .intro__name { font: 600 clamp(2.5rem, 6vw, 4rem)/1 "Cormorant Garamond", Georgia, serif; letter-spacing: -0.01em; color: #30271F; opacity: 0; transform: translateY(8px); animation: intro-up 520ms cubic-bezier(0.16, 1, 0.3, 1) 900ms forwards; }
+      .intro__rule { width: 72px; height: 1px; margin: 18px 0 14px; background: #4B513C; transform: scaleX(0); animation: intro-draw 520ms cubic-bezier(0.65, 0, 0.35, 1) 960ms forwards; }
+      .intro__by { font: 600 0.6875rem/1 "Manrope", ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #6E6254; opacity: 0; animation: intro-fade 380ms ease-out 1080ms forwards; }
+      @keyframes intro-in { from { opacity: 0; transform: var(--from); } to { opacity: 1; transform: none; } }
+      @keyframes intro-press { to { opacity: 0; transform: scale(0.6, 0.08); } }
+      @keyframes intro-up { to { opacity: 1; transform: none; } }
+      @keyframes intro-draw { to { transform: scaleX(1); } }
+      @keyframes intro-fade { to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        .intro__layers { display: none; }
+        .intro__name, .intro__rule, .intro__by { animation: none; opacity: 1; transform: none; }
+      }
+    </style>
   </head>
   <body>
+    <div id="intro" aria-hidden="true">
+      <div class="intro__mark">
+        <div class="intro__stage">
+          <div class="intro__layers"><span class="intro__layer"></span><span class="intro__layer"></span><span class="intro__layer"></span></div>
+          <span class="intro__name">dermalicious</span>
+        </div>
+        <span class="intro__rule"></span>
+        <span class="intro__by">By Dr. Bindiya Kataria</span>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var el = document.getElementById('intro');
+        var seen = false;
+        try { seen = sessionStorage.getItem('intro-seen') === '1'; sessionStorage.setItem('intro-seen', '1'); } catch (e) {}
+        if (seen) { el.remove(); return; }
+        window.__introOpen = true; // the hero waits for "introdone" so its entrance is seen, not played under the cover
+        var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var start = Date.now(), min = reduced ? 300 : 1500, done = false;
+        function hide() {
+          if (done) return; done = true;
+          setTimeout(function () {
+            el.classList.add('is-done');
+            window.__introOpen = false;
+            dispatchEvent(new Event('introdone'));
+            setTimeout(function () { el.remove(); }, 400);
+          }, Math.max(0, min - (Date.now() - start)));
+        }
+        // Leave once the loader's own two faces and the page are in; never hold a visitor past 2.2s.
+        // Waits only for the faces the loader draws, not every weight in the stylesheet.
+        var faces = document.fonts ? Promise.all([document.fonts.load('600 1em "Cormorant Garamond"'), document.fonts.load('600 1em Manrope')]).catch(function () {}) : 0;
+        Promise.all([faces, new Promise(function (r) { addEventListener('load', r); })]).then(hide);
+        setTimeout(hide, 2200);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

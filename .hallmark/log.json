@@ -1,0 +1,15 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "Stage hero, ticker, Switcher, Showcase, Steps, Bento, Split, Form",
+  "theme": "brand",
+  "hero": "Stage",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "signature": "the arch window",
+  "prompt": "dermatology, aesthetics and wellness clinic, book a consultation",
+  "date": "2026-11-26"
+ }
+]

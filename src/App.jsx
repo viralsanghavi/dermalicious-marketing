@@ -1,64 +1,47 @@
-import React, { useState, useEffect, useLayoutEffect } from 'react';
-import gsap from 'gsap';
-import ScrollTrigger from 'gsap/ScrollTrigger';
-import LoadingScreen from './components/LoadingScreen';
-import Header from './components/Header';
-import ScrollProgress from './components/ScrollProgress';
-import VideoStory from './components/VideoStory';
-import Introduction from './components/Introduction';
-import Services from './components/Services';
-import Treatments from './components/Treatments';
-import DoctorSection from './components/DoctorSection';
-import HealthcareJourney from './components/HealthcareJourney';
-import AppointmentSection from './components/AppointmentSection';
-import Footer from './components/Footer';
-import AnimatedBackground from './components/AnimatedBackground';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Layout from './components/Layout';
+import Home from './pages/Home';
+import About from './pages/About';
+import Treatments from './pages/Treatments';
+import TreatmentDetail from './pages/TreatmentDetail';
+import Experts from './pages/Experts';
+import Gallery from './pages/Gallery';
+import Blog from './pages/Blog';
+import Media from './pages/Media';
+import Faq from './pages/Faq';
+import Contact from './pages/Contact';
+import Legal from './pages/Legal';
+import NotFound from './pages/NotFound';
+import { routes } from './routes';
 
-gsap.registerPlugin(ScrollTrigger);
+const pages = {
+  '/': <Home />,
+  '/about': <About />,
+  '/treatments': <Treatments />,
+  '/experts': <Experts />,
+  '/gallery': <Gallery />,
+  '/blog': <Blog />,
+  '/media': <Media />,
+  '/faq': <Faq />,
+  '/contact': <Contact />,
+  '/terms': <Legal doc="terms" />,
+  '/privacy': <Legal doc="privacy" />,
+};
 
-function App() {
-  const [isReady, setIsReady] = useState(false);
+const elementFor = (path) =>
+  path.startsWith('/treatments/') ? <TreatmentDetail slug={path.split('/')[2]} /> : pages[path];
 
-  // We let the VideoStory component signal when it's ready, 
-  // since that handles the complex canvas/video preparation.
-  const handleReady = () => {
-    setIsReady(true);
-    // Refresh ScrollTrigger after DOM updates and images/videos load
-    setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 100);
-  };
-
-  useLayoutEffect(() => {
-    // Cleanup on unmount
-    return () => {
-      ScrollTrigger.getAll().forEach(t => t.kill());
-    };
-  }, []);
-
+export default function App() {
   return (
-    <>
-      <AnimatedBackground />
-      {!isReady && <LoadingScreen onReady={() => {}} />}
-      
-      <Header />
-      <ScrollProgress />
-      
-      <main>
-        {/* VideoStory handles its own readiness, so we pass handleReady to it */}
-        <VideoStory onReady={handleReady} />
-        
-        <Introduction />
-        <Services />
-        <Treatments />
-        <DoctorSection />
-        <HealthcareJourney />
-        <AppointmentSection />
-      </main>
-
-      <Footer />
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          {routes.map((r) => (
+            <Route key={r.path} path={r.path} element={elementFor(r.path)} />
+          ))}
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
-
-export default App;
