@@ -4,7 +4,14 @@ import Icon from '../components/icons';
 import { photos } from '../content/photos';
 import { site } from '../content/site';
 
-// Our experts, in the brief's order: small heading, name and qualifications, sub headline, profile in two columns, a large portrait.
+// Wraps the first occurrence of `phrase` in <mark>; returns the text unchanged if the phrase is missing.
+const highlight = (text, phrase) => {
+  const at = phrase ? text.indexOf(phrase) : -1;
+  if (at < 0) return text;
+  return <>{text.slice(0, at)}<mark>{phrase}</mark>{text.slice(at + phrase.length)}</>;
+};
+
+// Our experts: name and qualifications beside a portrait, then the bio summary-first (facts, one quote, three chapters) with the full story on request.
 export default function Experts() {
   const f = site.founder;
   return (
@@ -20,11 +27,32 @@ export default function Experts() {
           <li><a href={`https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noreferrer"><Icon name="instagram" size={20} /> Instagram</a></li>
         </ul>
       </PageHeader>
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section bio" style={{ paddingTop: 0 }} aria-label={`About ${site.doctor}`}>
         <div className="container">
-          <div className="two-col">
-            {f.paragraphs.map((p) => <p key={p}>{p}</p>)}
-          </div>
+          <ul className="bio__facts">
+            {f.facts.map((x) => (
+              <li key={x.value}><strong>{x.value}</strong><span>{x.label}</span></li>
+            ))}
+          </ul>
+
+          <blockquote className="bio__quote"><p>{f.quote}</p></blockquote>
+
+          <ol className="bio__chapters">
+            {f.chapters.map((c, i) => (
+              <li key={c.title}>
+                <span className="bio__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h2>{c.title}</h2>
+                <p>{highlight(f.paragraphs[c.paragraph], c.highlight)}</p>
+              </li>
+            ))}
+          </ol>
+
+          <details className="bio__more">
+            <summary>Read her full story <Icon name="arrow" size={18} /></summary>
+            <div className="two-col">
+              {f.paragraphs.map((p) => <p key={p}>{p}</p>)}
+            </div>
+          </details>
         </div>
       </section>
       <CtaBand title="Begin with a conversation" text="Your first visit is a consultation: a chance to share your concerns and understand your options." />

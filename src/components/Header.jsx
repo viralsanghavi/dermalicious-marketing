@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import Button from './Button';
 import Icon from './icons';
@@ -18,6 +18,34 @@ export default function Header() {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => setOpen(false), [pathname]);
+
+  // One underline slides between links: it rests under the current page, follows the pointer or
+  // keyboard focus across the nav, and returns when they leave. Plain CSS transition, no layout work.
+  const navRef = useRef(null);
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    const bar = nav?.querySelector('.site-nav__bar');
+    if (!bar) return undefined;
+    const place = (link) => {
+      bar.style.opacity = link ? '1' : '0';
+      if (link) bar.style.transform = `translateX(${link.offsetLeft}px) scaleX(${link.offsetWidth})`;
+    };
+    const home = () => place(nav.querySelector('.site-nav__link.active'));
+    const to = (e) => { const l = e.target.closest?.('.site-nav__link'); if (l) place(l); };
+    home();
+    const ready = requestAnimationFrame(() => nav.setAttribute('data-ready', '')); // no slide in from 0 on first paint
+    const ro = new ResizeObserver(home);
+    ro.observe(nav);
+    nav.addEventListener('pointerover', to);
+    nav.addEventListener('focusin', to);
+    nav.addEventListener('pointerleave', home);
+    nav.addEventListener('focusout', home);
+    return () => {
+      cancelAnimationFrame(ready); ro.disconnect();
+      nav.removeEventListener('pointerover', to); nav.removeEventListener('focusin', to);
+      nav.removeEventListener('pointerleave', home); nav.removeEventListener('focusout', home);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     let last = window.scrollY;
@@ -40,12 +68,12 @@ export default function Header() {
   return (
     <header className={`site-header${hidden && !open ? ' is-hidden' : ''}`}>
       <div className="site-header__bar container">
-        <Link to="/" className="wordmark" aria-label="Dermalicious by Dr. Bindiya Kataria, home">
-          <span className="wordmark__name">dermalicious</span>
-          <span className="wordmark__by">By Dr. Bindiya Kataria</span>
+        <Link to="/" className="wordmark" aria-label="Dermalicious by Dr. Bindiya Mukhi Kataria, home">
+          <img className="wordmark__logo" src="/images/logo.png" alt="" width="161" height="107" />
         </Link>
 
-        <nav className="site-nav" aria-label="Primary">
+        <nav className="site-nav" aria-label="Primary" ref={navRef}>
+          <span className="site-nav__bar" aria-hidden="true" />
           {nav.map(([label, to]) => (
             <NavLink key={to} to={to} end={to === '/'} className="site-nav__link">{label}</NavLink>
           ))}

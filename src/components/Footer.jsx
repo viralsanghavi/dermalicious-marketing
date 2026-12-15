@@ -21,8 +21,8 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container site-footer__grid">
         <div>
-          <p className="wordmark__name">dermalicious</p>
-          <p className="site-footer__by">by Dr. Bindiya Kataria</p>
+          <img className="wordmark__logo wordmark__logo--light" src="/images/logo.png" alt="Dermalicious" width="161" height="107" />
+          <p className="site-footer__by">by Dr. Bindiya Mukhi Kataria</p>
           <p className="site-footer__tag">Skin. Hair. Longevity. Performance. Recovery.</p>
         </div>
 

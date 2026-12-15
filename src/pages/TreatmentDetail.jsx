@@ -14,7 +14,7 @@ export default function TreatmentDetail({ slug }) {
   const questions = faq.filter((f) => t.faqIds.includes(f.id));
   return (
     <>
-      <PageHeader crumb={['Treatments', '/treatments']} title={t.title} intro={t.intro} photo={photos[`card-${t.slug}`]}>
+      <PageHeader crumb={['Treatments', '/treatments']} title={t.title} intro={t.intro} photo={photos[`card-${t.slug}`]} photoName="treatment-photo">
         <Button to="/contact">Book a consultation <Icon name="arrow" size={18} /></Button>
       </PageHeader>
 

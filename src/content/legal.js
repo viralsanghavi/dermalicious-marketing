@@ -13,7 +13,7 @@ export const legal = {
       heading: 'Terms & Conditions',
       paragraphs: [
         'Last Updated: [Insert Date]',
-        'Welcome to Dermalicious by Dr. Bindiya Kataria ("Dermalicious", "we", "our" or "us"). These Terms & Conditions govern your access to and use of our website, [Insert Official Website URL] ("Website"), and the information and services made available through it.',
+        'Welcome to Dermalicious by Dr. Bindiya Mukhi Kataria ("Dermalicious", "we", "our" or "us"). These Terms & Conditions govern your access to and use of our website, [Insert Official Website URL] ("Website"), and the information and services made available through it.',
         'By accessing or using this Website, you acknowledge that you have read, understood and agreed to these Terms & Conditions. If you do not agree with any part of these terms, please discontinue using the Website.',
         'These Terms & Conditions are governed by the applicable laws of the Republic of India.',
       ],
@@ -21,7 +21,7 @@ export const legal = {
     {
       heading: '1. Ownership and Acceptance of Terms',
       paragraphs: [
-        'This Website is owned and operated by [Insert Legal Entity Name], operating under the name Dermalicious by Dr. Bindiya Kataria, located at Mulund West, Mumbai, Maharashtra, India.',
+        'This Website is owned and operated by [Insert Legal Entity Name], operating under the name Dermalicious by Dr. Bindiya Mukhi Kataria, located at Mulund West, Mumbai, Maharashtra, India.',
         'By accessing and using this Website, you agree to comply with these Terms & Conditions and all applicable laws and regulations.',
         'We reserve the right to revise, modify or update these terms periodically. Any changes will be published on this page along with the revised date. Your continued use of the Website following such updates will be subject to the revised terms.',
       ],

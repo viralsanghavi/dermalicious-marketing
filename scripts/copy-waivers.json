@@ -1,4 +1,13 @@
 {
-  "files": ["src/content/legal.js"],
-  "phrases": ["safest and best", "can be guaranteed", "top 76px"]
+  "files": [
+    "src/content/legal.js"
+  ],
+  "phrases": [
+    "safest and best",
+    "can be guaranteed",
+    "top 76px",
+    "start: '(top|bottom) [^']*'",
+    "end: '(top|bottom) [^']*'",
+    "style\\.transform"
+  ]
 }

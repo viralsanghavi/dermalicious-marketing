@@ -1,7 +1,7 @@
-// Facts and long-form copy from "Dermalicious website.pdf". Address needs client confirmation.
+// Facts and long-form copy from "Dermalicious website.pdf". Address confirmed by client 14 Dec 2026.
 export const site = {
   name: 'Dermalicious',
-  byline: 'by Dr. Bindiya Kataria',
+  byline: 'by Dr. Bindiya Mukhi Kataria',
   url: 'https://dermalicious.com',
   doctor: 'Dr. Bindiya Mukhi Kataria',
   qualifications: 'MBBS, DNB, MD (Dermatology & Venereology)',
@@ -9,14 +9,15 @@ export const site = {
   phone: '+91 83568 45135',
   phoneHref: 'tel:+918356845135',
   whatsapp: '918356845135',
-  email: 'dermaliciousclinic@gmail.com',
+  // Updated per client 14 Dec 2026.
+  email: 'dermalicious01@gmail.com',
   instagram: 'dermaliciousbybindiya',
   address: {
-    lines: ['Rewa Estate, Unit 207, 2nd floor', 'Divya Jyot building, MG Road', 'Mulund West, Mumbai 400080'],
-    full: 'Rewa Estate, Unit 207, 2nd floor, Divya Jyot building, MG Road, Mulund West, Mumbai, Maharashtra 400080',
+    lines: ['Rewa Estate, Unit no 207, 2nd floor', 'Divya Jyot building, MG Road', 'Mulund West, Mumbai, Maharashtra 400080'],
+    full: 'Rewa Estate, Unit no 207, 2nd floor, Divya Jyot building, MG Road, Mulund West, Mumbai, Maharashtra 400080',
   },
-  mapsUrl:
-    'https://maps.google.com/?q=Rewa+Estate+Divya+Jyot+building+MG+Road+Mulund+West+Mumbai+400080',
+  // Clinic's own Google Maps listing, shared by the client 14 Dec 2026.
+  mapsUrl: 'https://maps.app.goo.gl/k2Qn8yRpNV894TJm7',
   hero: {
     headline: 'The New Standards of Aesthetics, Wellness & Recovery',
     pillars: ['Skin', 'Hair', 'Longevity', 'Performance', 'Recovery'],
@@ -25,7 +26,7 @@ export const site = {
     eyebrow: 'About Dermalicious',
     heading: 'Where Aesthetic Care Meets Wellness & Recovery',
     paragraphs: [
-      'Dermalicious by Dr. Bindiya Kataria is a contemporary destination in Mumbai, bringing together dermatological care, aesthetic medicine, hair restoration and integrative wellness under one roof.',
+      'Dermalicious by Dr. Bindiya Mukhi Kataria is a contemporary destination in Mumbai, bringing together dermatological care, aesthetic medicine, hair restoration and integrative wellness under one roof.',
       'With a focus on individual needs, clinical expertise and modern technologies, the clinic offers a considered approach to skin health, hair care and overall well-being. Its range of medical services and wellness facilities reflects an integrated approach to aesthetic care, recovery and personal wellness.',
       'At Dermalicious, every consultation begins with understanding individual concerns, exploring appropriate options and providing clear information to support informed decisions.',
     ],
@@ -45,6 +46,19 @@ export const site = {
   founder: {
     eyebrow: 'Meet the founder',
     subheadline: 'Beyond Skin. A Broader Perspective on Wellbeing.',
+    // Scannable summary for the Experts page; every fact here is drawn from `paragraphs` and `about` below.
+    facts: [
+      { value: '14+', label: 'Years of clinical experience' },
+      { value: 'Kaya', label: 'Where her aesthetic dermatology journey began' },
+      { value: '5', label: 'Areas of focus: Skin, Hair, Longevity, Performance, Recovery' },
+      { value: '2.0', label: 'Dermalicious, re-imagined with wellness & recovery' },
+    ],
+    quote: 'The skin is not merely an aesthetic consideration; it is a complex organ.',
+    chapters: [
+      { title: 'The roots', paragraph: 2, highlight: 'aesthetic dermatology at Kaya Skin Clinics' },
+      { title: 'The perspective', paragraph: 3, highlight: 'recovery, lifestyle and the emerging science of longevity' },
+      { title: 'Dermalicious 2.0', paragraph: 4, highlight: 'dermatology and aesthetic medicine together with selected wellness and recovery modalities' },
+    ],
     paragraphs: [
       "With over 14 years of clinical experience, Dr. Bindiya Mukhi Kataria's journey in dermatology reflects an evolving understanding of the relationship between skin health, aesthetic medicine and overall wellbeing.",
       'Her interest in dermatology has always extended beyond its visible aspects. The skin is not merely an aesthetic consideration; it is a complex organ influenced by multiple biological processes and individual factors. Understanding these relationships has shaped her approach to clinical practice and her interest in the evolving possibilities of aesthetic medicine.',

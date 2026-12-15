@@ -2,9 +2,17 @@ import { Fragment } from 'react';
 import PageHeader from '../components/PageHeader';
 import { legal } from '../content/legal';
 import { routes } from '../routes';
+import { site } from '../content/site';
 
-const list = (items) => items && <ul className="legal__bullets">{items.map((b) => <li key={b}>{b}</li>)}</ul>;
-const paras = (items) => items && items.map((p) => <p key={p}>{p}</p>);
+// Turn the clinic email and phone inside legal copy into links.
+const linkify = (text) =>
+  text.split(new RegExp(`(${site.email}|\\${site.phone})`)).map((part, i) =>
+    part === site.email ? <a key={i} href={`mailto:${site.email}`}>{part}</a>
+    : part === site.phone ? <a key={i} href={site.phoneHref}>{part}</a>
+    : part);
+
+const list = (items) => items && <ul className="legal__bullets">{items.map((b) => <li key={b}>{linkify(b)}</li>)}</ul>;
+const paras = (items) => items && items.map((p) => <p key={p}>{linkify(p)}</p>);
 
 export default function Legal({ doc }) {
   const title = routes.find((r) => r.path === `/${doc}`).title;
